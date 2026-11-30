@@ -23,10 +23,11 @@ Links go to an Amazon search for the product. If you add a product's 10-characte
 
 ## Product photos
 
-Each card shows an original illustration unless the product has an `image`. To use a real photo:
+Each card shows an original illustration unless the product has an `image`. To use a real photo, upload it to `photos-inbox/`, named after the product's id (for example `sonos-beam-gen-2.jpg`). For a press image, add an optional `sonos-beam-gen-2.txt` holding a credit line such as `Photo: Sonos`. See `photos-inbox/README.md`.
 
-1. Put the file in `assets/products/` (a square JPG or PNG on a white background works best, around 800×800).
-2. Add `"image": "assets/products/<file>.jpg"` to that product, plus an optional `"imageCredit": "Photo: …"`.
+The weekly refresh runs `python3 scripts/process_photos.py --prune`. The script centres each photo on a white 800×800 square, saves it to `assets/products/<id>.jpg`, sets `image` (and `imageCredit`) on the product, empties the inbox and deletes photos of products that have left the list. You can run it yourself at any time too.
+
+Each week the refresh also checks whether the brands of a few products that still have no photo publish press images that affiliates are allowed to use, and includes links in its message. It can't download them itself, so you save the ones you want into the inbox.
 
 Only use photos you have the right to use:
 
@@ -52,7 +53,7 @@ Edit `data/products.json` on GitHub and commit. Then run `python3 scripts/valida
 ## Rules this site follows
 
 - Every pick links to the published expert review it's based on. The site never claims hands-on testing.
-- The illustrations are original. No product photos, brand logos or press images are used.
+- The illustrations are original. Product photos are only the owner's own, or press images whose brand terms allow this use (credited on the card). No brand logos, and no images taken from Amazon or other shops.
 - The Amazon Associates disclosure ("As an Amazon Associate I earn from qualifying purchases") is in the footer, and affiliate links use `rel="sponsored"`.
 - When you share a link to this page on Instagram, mark the post as an ad (`#ad`) under UK ASA rules.
 
